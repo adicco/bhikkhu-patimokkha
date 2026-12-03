@@ -33,4 +33,4 @@ Just as, when questioned individually, one should answer, the same holds true wh
 {% /english %}
 {% /passage %}
 
-{% rubric pali="Nidān'uddeso niṭṭhito" english="The Introduction Section is finished" /%}
+{% vagga pali="Nidān'uddeso niṭṭhito" english="The Introduction Section is finished" /%}

@@ -79,4 +79,4 @@ The venerable ones are pure in this, which is why they are silent. Thus do I hol
 {% /english %}
 {% /passage %}
 
-{% rubric pali="Sattādhikaraṇa-samathā niṭṭhitā" english="The Means for Settling Issues are finished" /%}
+{% vagga pali="Sattādhikaraṇa-samathā niṭṭhitā" english="The Means for Settling Issues are finished" /%}

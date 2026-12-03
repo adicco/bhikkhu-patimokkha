@@ -86,4 +86,4 @@ The venerable ones are pure in this, which is why they are silent. Thus do I hol
 {% /english %}
 {% /passage %}
 
-{% rubric pali="Pāṭidesanīyā niṭṭhitā" english="The Acknowledgements are finished" /%}
+{% vagga pali="Pāṭidesanīyā niṭṭhitā" english="The Acknowledgements are finished" /%}

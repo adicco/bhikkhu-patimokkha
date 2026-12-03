@@ -350,4 +350,4 @@ The venerable ones are pure in this, which is why they are silent. Thus do I hol
 {% /english %}
 {% /passage %}
 
-{% rubric pali="Nissaggiyā pācittiyā dhammā niṭṭhitā" english="The Forfeiture and Confession actions are finished" /%}
+{% vagga pali="Nissaggiyā pācittiyā dhammā niṭṭhitā" english="The Forfeiture and Confession actions are finished" /%}

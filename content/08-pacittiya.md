@@ -908,4 +908,4 @@ The venerable ones are pure in this, which is why they are silent. Thus do I hol
 {% /english %}
 {% /passage %}
 
-{% rubric pali="Pācittiyā niṭṭhitā" english="The Confessions are finished" /%}
+{% vagga pali="Pācittiyā niṭṭhitā" english="The Confessions are finished" /%}

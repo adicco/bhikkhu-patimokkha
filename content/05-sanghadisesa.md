@@ -187,4 +187,4 @@ The venerable ones are pure in this, which is why they are silent. Thus do I hol
 {% /english %}
 {% /passage %}
 
-{% rubric pali="Saṅghādises'uddeso niṭṭhito" english="The Initial and Subsequent Community Meetings Section is finished" /%}
+{% vagga pali="Saṅghādises'uddeso niṭṭhito" english="The Initial and Subsequent Community Meetings Section is finished" /%}

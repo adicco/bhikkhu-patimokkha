@@ -47,4 +47,4 @@ In it, all should train themselves harmoniously, cordially, and without dispute.
 {% /english %}
 {% /passage %}
 
-{% rubric pali="Bhikkhu-pāṭimokkhaṁ niṭṭhitaṁ" english="The Pāṭimokkha is finished" /%}
+{% vagga pali="Bhikkhu-pāṭimokkhaṁ niṭṭhitaṁ" english="The Pāṭimokkha is finished" /%}

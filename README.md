@@ -195,7 +195,7 @@ A deliberate lie is to be confessed.
 |---|---|
 | `pali`, `english` | the two languages; each build keeps one or both |
 | `passage`, `rule` | an aligned Pāli/English pair (`rule` adds class + number) |
-| `heading`, `response`, `rubric`, `vagga` | short pairs given as `pali="…" english="…"` attributes |
+| `heading`, `response`, `rubric`, `vagga` | short pairs given as `pali="…" english="…"` attributes. `rubric` and `response` (not said by the chanter) are italic and bracketed; `vagga` (chapter and section endings the chanter says) is centred in roman |
 | `instruction` | English directions (group uposatha, pavāraṇā) |
 | `lines`, `stanza`, `indent`, `list` | line-by-line layout for chants and verses (`\` ends a line) |
 | `var` | a word that changes with the occasion; `note="n"` links it to its note |
