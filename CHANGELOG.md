@@ -12,6 +12,8 @@ instead: they reach readers when the site is redeployed, not in a release.
 
 ## Unreleased
 
+## v2026.12.03.1 (3 December 2026)
+
 **EPUB layout**: Short lines between the passages are now laid out in the EPUB as they are in the PDF and HTML. Before, they came out as ordinary left-aligned paragraphs. The responses (_Evaṁ, bhante_; _Sādhu, bhante_) and the direction _tikkhattuṁ_ ("three times"), which the chanter doesn't say, are centred, in italics and between brackets again. The chapter endings (_Musāvāda-vaggo paṭhamo._) are centred. In the Pāli–English EPUB the English of these lines goes on its own line under the Pāli.
 
 **Section endings**: _Nidān'uddeso niṭṭhito_, _Pārājik'uddeso niṭṭhito_ and the other section endings, down to _Bhikkhu-pāṭimokkhaṁ niṭṭhitaṁ_, are said by the chanter. They are now centred in upright type, like the chapter endings, instead of being in italics between brackets as if they were directions. This applies to every PDF, EPUB, HTML and Markdown file. The wording is unchanged.
