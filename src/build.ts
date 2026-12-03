@@ -153,6 +153,16 @@ function uuidFrom(s: string) {
 }
 
 /**
+ * Wraps each classed paragraph in a div with the class: `<p class="rubric">…</p>` becomes
+ * `<div class="rubric"><p>…</p></div>`. pandoc's HTML reader keeps classes on divs and spans but
+ * drops them on paragraphs, so the rubrics, responses and vagga lines lost their centring and
+ * brackets in the EPUB.
+ */
+function classedParagraphsToDivs(html: string) {
+  return html.replace(/<p class="([^"]*)"([^>]*)>([\s\S]*?)<\/p>/g, '<div class="$1"$2><p>$3</p></div>');
+}
+
+/**
  * Gives every heading without an id an ASCII one ("Pārājika" → "parajika"). Left to itself, pandoc
  * makes ids like "pārājika", and some EPUB readers (Lithium) can't follow links to them.
  */
@@ -215,7 +225,7 @@ if (targets.has("html") || targets.has("epub")) {
 if (targets.has("epub")) {
   const css = join(import.meta.dir, "..", "assets", "style.css");
   const epubHtml = join(outDir, `.${base}.epub.html`);
-  const epubSource = asciiHeadingIds(toHtml(rendered, show, { title, standalone: false, embedCss: false }));
+  const epubSource = classedParagraphsToDivs(asciiHeadingIds(toHtml(rendered, show, { title, standalone: false, embedCss: false })));
   writeFileSync(epubHtml, epubSource);
   // Metadata goes in a file, not on the command line: pandoc decodes argv in the locale's
   // encoding, so under a C/POSIX locale (the Docker image) "Pāṭimokkha" became "P�����imokkha".

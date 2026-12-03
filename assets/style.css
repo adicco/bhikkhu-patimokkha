@@ -68,6 +68,9 @@ h1 .english, h2 .english, h3 .english { display: block; font-size: 0.8em; color:
 }
 body.hide-pali :is(.heading, p.response, p.rubric, p.vagga), body.hide-english :is(.heading, p.response, p.rubric, p.vagga) { display: block !important; }
 span.rubric { margin: 0; }
+/* EPUB: the build wraps these in divs (pandoc drops classes on <p>); one language per line. */
+div:is(.response, .rubric, .vagga) p { margin: 0; text-indent: 0; }
+div:is(.response, .rubric, .vagga) .english { display: block; }
 .call { font-style: italic; }
 .lead::before { content: "["; } .lead::after { content: "]"; }
 .changed { font-variant: small-caps; letter-spacing: 0.03em; }
