@@ -12,6 +12,8 @@ instead: they reach readers when the site is redeployed, not in a release.
 
 ## Unreleased
 
+## v2026.12.05.1 (5 December 2026)
+
 **Dictionary in the HTML**: Point at a Pāli word (or tap it on a phone) to see its meaning from the Digital Pāḷi Dictionary. Compounds and joined words can be broken into their parts with **Deconstruct**, e.g. _Parisuddh'etth'āyasmanto_ → _parisuddhā_ + _ettha_ + _āyasmanto_. This is only in the HTML: the PDFs, EPUBs and Markdown are unchanged.
 
 ## v2026.12.03.1 (3 December 2026)
