@@ -19,7 +19,8 @@ bun run build -- --help             # every option
 ```
 
 Targets: `md` (one file per chapter in `md/` plus a combined file), `html` (single page; the
-bilingual build has Pāli/English toggles), `epub` (via pandoc, Gentium Plus embedded) and
+bilingual build has Pāli/English toggles; hover or tap a Pāli word for its DPD entry, see
+[Dictionary lookups](#dictionary-lookups-in-the-html)), `epub` (via pandoc, Gentium Plus embedded) and
 `pdf` (LuaLaTeX, Gentium Plus).
 
 The `pdf` target writes three files by default:
@@ -207,6 +208,26 @@ A deliberate lie is to be confessed.
 
 Text conventions: niggahīta is `ṁ` (as in the book); apostrophes and quotes are typed as
 ASCII `'` and `"` and become typographic quotes at build time; NFC throughout.
+
+## Dictionary lookups in the HTML
+
+In the HTML (not the EPUB), pointing at a Pāli word shows its entry in the
+[Digital Pāḷi Dictionary](https://www.dpdict.net/): headword, part of speech and meaning, and
+a **Deconstruct** list with each part of a compound or sandhi and its meanings. A tap (or click) keeps
+the entry open until Esc or a tap elsewhere. Words joined with the book's hyphens and elision marks are
+broken at those marks (*pan'eva* → *pana* + *eva*), others by DPD's own deconstructor; a word with no entry of
+its own opens with its breakdown showing. The script (`assets/dpd.js`, no libraries) finds the word under
+the pointer with the browser's caret-from-point functions and marks it with the CSS Custom Highlight
+API, so the text gets no extra markup.
+
+The entries come from `data/dpd.json`, not the database, so a build needs no DPD and gives the same
+file each time. Each HTML file embeds only its own words (about 110 KB gzipped). After changing the text, regenerate it:
+
+```sh
+bun run dpd        # data/dpd.json from DPD_DB (default ~/Downloads/dpd.db)
+```
+
+`bun test` fails while a Pāli word in the text is missing from the file.
 
 ## Checking the Pāli
 

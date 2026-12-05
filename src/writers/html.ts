@@ -1,11 +1,25 @@
 import Markdoc, { Tag, type RenderableTreeNode } from "@markdoc/markdoc";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Rendered } from "../load";
 import type { Show } from "../options";
+import { GLOSSARY, paliKeys, subset, type Glossary } from "../dpd";
 import { cls, languages, tags } from "./walk";
 
-const CSS = readFileSync(join(import.meta.dir, "..", "..", "assets", "style.css"), "utf8");
+const ASSETS = join(import.meta.dir, "..", "..", "assets");
+const CSS = readFileSync(join(ASSETS, "style.css"), "utf8");
+const DPD_JS = readFileSync(join(ASSETS, "dpd.js"), "utf8");
+const DPD: Glossary | undefined = existsSync(GLOSSARY) ? JSON.parse(readFileSync(GLOSSARY, "utf8")) : undefined;
+
+/** Hover or tap a Pāli word for its DPD entry (assets/dpd.js), with this build's words only. */
+function dictionary(chapters: Rendered[]) {
+  if (!DPD) return "";
+  const json = JSON.stringify(subset(DPD, paliKeys(chapters))).replace(/</g, "\\u003c");
+  return `<div id="dpd-tip" role="tooltip" hidden></div>
+<script type="application/json" id="dpd-data">${json}</script>
+<script>
+${DPD_JS}</script>`;
+}
 
 const LANG_TOGGLES = `<label><input type="checkbox" checked data-hide="pali"> Pāli</label>
   <label><input type="checkbox" checked data-hide="english"> English</label>`;
@@ -51,6 +65,7 @@ export function chapterSections(chapters: Rendered[]) {
 }
 
 export function toHtml(chapters: Rendered[], show: Show, opts: { title: string; standalone?: boolean; embedCss?: boolean }) {
+  const standalone = opts.standalone !== false;
   const both = show.pali && show.english;
   const lang = show.pali && !show.english ? "pi" : "en";
   const body = chapterSections(chapters).join("\n");
@@ -61,11 +76,12 @@ export function toHtml(chapters: Rendered[], show: Show, opts: { title: string; 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${opts.title}</title>
 ${opts.embedCss === false ? "" : `<style>\n${CSS}</style>`}
-${opts.standalone !== false ? THEME_HEAD : ""}
+${standalone ? THEME_HEAD : ""}
 </head>
 <body class="${both ? "both" : ""}">
-${opts.standalone !== false ? toggles(both) : ""}
+${standalone ? toggles(both) : ""}
 ${body}
+${standalone && show.pali ? dictionary(chapters) : ""}
 </body>
 </html>
 `;

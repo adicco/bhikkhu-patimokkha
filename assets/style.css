@@ -116,3 +116,26 @@ body.hide-pali .passage, body.hide-english .passage, body.hide-pali .row, body.h
 
 /* Custom builds: English the book gives no translation for keeps its printed reading (see src/occasion.ts). */
 .slot.unglossed { text-decoration: underline dotted #6b645a; text-underline-offset: 0.2em; }
+
+/* DPD lookups (assets/dpd.js): the word under the pointer, and its entry. */
+::highlight(dpd) { background-color: color-mix(in srgb, var(--accent) 22%, transparent); }
+#dpd-tip {
+  position: absolute; z-index: 10; box-sizing: border-box;
+  width: max-content; max-width: min(26rem, calc(100vw - 16px)); max-height: min(60vh, 32rem); overflow: auto;
+  padding: 0.6rem 0.8rem; background: var(--paper); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 4px 16px rgb(0 0 0 / 0.18);
+  font-size: 0.85rem; line-height: 1.4; text-align: left; font-style: normal; text-indent: 0;
+}
+#dpd-tip[hidden] { display: none; }
+#dpd-tip header { font-weight: bold; font-size: 1.05rem; margin-bottom: 0.3rem; }
+#dpd-tip p { margin: 0.25rem 0; text-indent: 0; }
+#dpd-tip i, #dpd-tip .lit, #dpd-tip .none, #dpd-tip footer { color: var(--muted); }
+#dpd-tip details { margin-top: 0.5rem; border-top: 1px solid var(--rule); padding-top: 0.4rem; }
+#dpd-tip summary { cursor: pointer; color: var(--muted); }
+#dpd-tip summary span { color: var(--ink); }
+#dpd-tip ol { margin: 0.4rem 0 0; padding-left: 1.4em; }
+#dpd-tip li + li { margin-top: 0.4rem; }
+#dpd-tip li > span { color: var(--accent); }
+#dpd-tip footer { margin-top: 0.5rem; font-size: 0.75rem; text-align: right; }
+#dpd-tip footer a { color: inherit; }
+@media print { #dpd-tip { display: none; } }

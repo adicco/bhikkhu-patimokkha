@@ -12,6 +12,8 @@ instead: they reach readers when the site is redeployed, not in a release.
 
 ## Unreleased
 
+**Dictionary in the HTML**: Point at a Pāli word (or tap it on a phone) to see its meaning from the Digital Pāḷi Dictionary. Compounds and joined words can be broken into their parts with **Deconstruct**, e.g. _Parisuddh'etth'āyasmanto_ → _parisuddhā_ + _ettha_ + _āyasmanto_. This is only in the HTML: the PDFs, EPUBs and Markdown are unchanged.
+
 ## v2026.12.03.1 (3 December 2026)
 
 **EPUB layout**: Short lines between the passages are now laid out in the EPUB as they are in the PDF and HTML. Before, they came out as ordinary left-aligned paragraphs. The responses (_Evaṁ, bhante_; _Sādhu, bhante_) and the direction _tikkhattuṁ_ ("three times"), which the chanter doesn't say, are centred, in italics and between brackets again. The chapter endings (_Musāvāda-vaggo paṭhamo._) are centred. In the Pāli–English EPUB the English of these lines goes on its own line under the Pāli.

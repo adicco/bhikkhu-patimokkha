@@ -12,13 +12,12 @@
  * 5. Every Pāli word looked up in the Digital Pāḷi Dictionary (DPD); unknown words are
  *    listed with their location so they can be checked against the printed book.
  */
-import { Database } from "bun:sqlite";
 import { existsSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
 import { join } from "node:path";
 import { Tag, type RenderableTreeNode } from "@markdoc/markdoc";
 import { loadChapters, render, validate } from "./load";
 import { showFor } from "./options";
+import { DPD_DB, key, Resolver } from "./dpd";
 
 const chapters = loadChapters();
 let problems = 0;
@@ -90,44 +89,14 @@ if (!finalM.length) log("- none");
 for (const w of finalM) { log(`- "${w.word}" in ${w.where}`); }
 
 // 5. DPD
-const dbPath = process.env.DPD_DB ?? join(homedir(), "Downloads", "dpd.db");
+const dbPath = DPD_DB;
 log(`\n## Dictionary (DPD: ${dbPath})`);
 if (!existsSync(dbPath)) {
   log("- skipped: DPD database not found (set DPD_DB)");
 } else {
-  const db = new Database(dbPath, { readonly: true });
-  const q = db.query("select 1 from lookup where lookup_key = ?");
-  const cache = new Map<string, boolean>();
-  const known = (k: string) => {
-    if (!k) return true;
-    if (!cache.has(k)) cache.set(k, !!q.get(k));
-    return cache.get(k)!;
-  };
-  const norm = (s: string) => s.toLowerCase().replace(/ṁ/g, "ṃ").replace(/[’]/g, "'");
-  // Elided forms before an apostrophe: try the common full forms.
-  const elided = (p: string) => [p, p + "a", p + "ā", p + "i", p + "e", p + "o", p + "u", p.replace(/m$/, "ṃ"), p.replace(/n$/, "ṃ"), p.replace(/ñ$/, "ṃ"), p.replace(/ṅ$/, "ṃ")];
-  // Sandhi consonants before -ca/-pi/-eva etc.: tañ-ca → taṃ ca
-  const unsandhi = (p: string) => [p, p.replace(/[mnñṅ]$/, "ṃ"), short(p)];
-  // A final vowel is lengthened before the quotative "ti" (passāmī ti, vacanāyā ti).
-  const short = (p: string) => p.replace(/ā$/, "a").replace(/ī$/, "i").replace(/ū$/, "u");
-
-  function check(raw: string): string[] {
-    const w = norm(raw);
-    const joined = w.replace(/['\-]/g, "");
-    if ([w, joined, w.replace(/-/g, "")].some((k) => known(k) || known(short(k)))) return [];
-    // Split on hyphens and apostrophes; every part must be explainable.
-    const missing: string[] = [];
-    const segs = w.split("-");
-    for (const seg of segs) {
-      const [head, ...tail] = seg.split("'");
-      if (seg.includes("'")) {
-        if (known(seg.replace(/'/g, ""))) continue;
-        if (!elided(head!).some(known) && !unsandhi(head!).some(known)) missing.push(head + "'");
-        for (const t of tail) if (!known(t) && !unsandhi(t).some(known)) missing.push("'" + t);
-      } else if (!unsandhi(seg).some(known)) missing.push(seg);
-    }
-    return missing;
-  }
+  const r = new Resolver(dbPath);
+  const check = (raw: string) => r.missing(key(raw));
+  const norm = key;
 
   const unknown = new Map<string, { parts: string[]; where: Set<string> }>();
   for (const { word, where } of words) {

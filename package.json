@@ -11,6 +11,7 @@
     "site": "bun src/site.ts",
     "serve": "bun src/serve.ts",
     "check": "bun src/check.ts",
+    "dpd": "bun src/dpd.ts",
     "test": "bun test",
     "test:e2e": "bun test ./e2e --timeout 180000"
   },

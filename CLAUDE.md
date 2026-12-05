@@ -7,7 +7,8 @@ Bun build scripts. See README.md for the component list and build options.
 - The text is chanted: diacritics are the whole point. Never "fix" a Pāli spelling from
   memory or from another edition. The printed book is the source of truth. If the book looks
   wrong, keep its reading and wrap it in `{% sic correction="…" %}`.
-- After any content change, run `bun run check` and `bun test`. The DPD lookup must not gain
+- After any content change, run `bun run dpd` (regenerates data/dpd.json, the HTML's
+  dictionary lookups), `bun run check` and `bun test`. The DPD lookup must not gain
   new unresolved words without a reason recorded in audit/README.md.
 - Niggahīta is `ṁ` (never `ṃ`). Keep files NFC. Type `'` and `"` as ASCII; the build
   makes them typographic.
