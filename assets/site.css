@@ -42,14 +42,14 @@ a:hover { text-decoration-thickness: 2px; }
 .masthead { margin-bottom: 3.5rem; position: relative; }
 /* Daylight or lamplight, and the source: quiet icons in the masthead's corner. */
 .corner { position: absolute; top: -2.4rem; right: 0; display: flex; gap: 0.4rem; align-items: center; }
-button.theme, a.github {
+button.theme, a.github, a.study {
   display: inline-flex; align-items: center; justify-content: center;
   width: 2rem; height: 2rem; padding: 0; color: var(--stylus); background: none;
   border: 1px solid var(--rule); border-radius: 3px;
 }
-button.theme:hover, a.github:hover { background: var(--leaf-lit); color: var(--ink); border-color: var(--stylus); }
+button.theme:hover, a.github:hover, a.study:hover { background: var(--leaf-lit); color: var(--ink); border-color: var(--stylus); }
 .corner svg { width: 1.05rem; height: 1.05rem; }
-button.theme svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+button.theme svg, a.study svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 a.github svg { fill: currentColor; }
 /* The icon shows where the switch leads: a moon by daylight, a sun by lamplight. */
 button.theme .sun { display: none; }
