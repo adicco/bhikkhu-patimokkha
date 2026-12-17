@@ -5,14 +5,14 @@
 :root {
   /* Each colour by daylight, then the same leaf by lamplight. The system picks, unless the
      masthead's switch has (html[data-theme]). */
-  --leaf: light-dark(#ECEEE6, #161A15);      /* palm leaf in shade: the page */
-  --leaf-lit: light-dark(#F7F8F3, #1F241D);  /* the preview, a page held to the light */
-  --ink: light-dark(#1F261D, #E2E6DA);       /* lampblack */
-  --stylus: light-dark(#556052, #9BA596);    /* secondary text */
-  --dye: light-dark(#7A4E0F, #D9A65A);       /* jackfruit-wood dye: whatever changes with the occasion, and the one action */
-  --rule: light-dark(#C7CEBF, #3A4237);
-  --lamp: light-dark(#F2D38A, #6B5220);      /* a reading lights up when it changes */
-  --dye-press: light-dark(#64400C, #E8BD7C); /* the action under the pointer */
+  --leaf: light-dark(#EEEEEC, #161A15);      /* light gray: the page */
+  --leaf-lit: light-dark(#F8F8F7, #1F241D);  /* the preview, a page held to the light */
+  --ink: light-dark(#3D2A14, #E2E6DA);       /* dark brown */
+  --stylus: light-dark(#6B543A, #9BA596);    /* secondary text */
+  --dye: light-dark(#8A4B08, #D9A65A);       /* deep ochre: whatever changes with the occasion, and the one action */
+  --rule: light-dark(#D2CEC7, #3A4237);
+  --lamp: light-dark(#F3D9A6, #6B5220);      /* a reading lights up when it changes */
+  --dye-press: light-dark(#6E3B05, #E8BD7C); /* the action under the pointer */
   --fault: light-dark(#8E2A1B, #E8907B);     /* a build that can't go ahead */
   --measure: 34em;
   font-size: 118.75%;   /* 19px: Gentium's small x-height wants it */

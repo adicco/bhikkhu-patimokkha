@@ -322,8 +322,8 @@ describe("the preview", () => {
         beside: Math.abs(box.top - pali.top) < 2 && box.left > pali.right,
       };
     });
-    const ink = "rgb(31, 38, 29)";
-    const stylus = "rgb(85, 96, 82)";
+    const ink = "rgb(61, 42, 20)";
+    const stylus = "rgb(107, 84, 58)";
     const base = await look();
     expect(base).toMatchObject({ layout: "stacked", color: stylus, beside: false });
     expect(base.english).toBeCloseTo(12 / 13, 2);

@@ -1,0 +1,12 @@
+/* Light-mode colours for the HTML only, after style.css, which the EPUB shares. The dark
+   rules there are more specific, so they still win. */
+@media screen {
+  :root {
+    --ink: #3d2a14;
+    --muted: #6b543a;
+    --accent: #8a4b08;
+    --paper: #eeeeec;
+    --english: #543e26;
+    --rule: #d2cec7;
+  }
+}

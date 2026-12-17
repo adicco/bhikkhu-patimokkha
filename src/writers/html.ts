@@ -7,7 +7,7 @@ import { GLOSSARY, paliKeys, subset, type Glossary } from "../dpd";
 import { cls, languages, tags } from "./walk";
 
 const ASSETS = join(import.meta.dir, "..", "..", "assets");
-const CSS = readFileSync(join(ASSETS, "style.css"), "utf8");
+const CSS = ["style.css", "web.css"].map((f) => readFileSync(join(ASSETS, f), "utf8")).join("\n");
 const DPD_JS = readFileSync(join(ASSETS, "dpd.js"), "utf8");
 const DPD: Glossary | undefined = existsSync(GLOSSARY) ? JSON.parse(readFileSync(GLOSSARY, "utf8")) : undefined;
 

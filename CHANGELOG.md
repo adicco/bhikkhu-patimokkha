@@ -8,9 +8,13 @@ instead: they reach readers when the site is redeployed, not in a release.
 
 ## Website
 
+**17 December 2026 — Colours**: In light mode the page is now light gray with dark brown text and deep ochre links and buttons, to match jhana.info. Dark mode is unchanged.
+
 **30 October 2026 — Season-telling in English**: When the site builds the text for a particular uposatha, the English now gives that uposatha's count ("two Uposathas have passed; five Uposathas remain") instead of the book's "seven Uposathas remain", which is only right for the first uposatha of the cold season. The book gives no English for these counts, so they follow the wording of the passage itself. The released PDFs, EPUBs and Markdown print the book's own reading and are unchanged.
 
 ## Unreleased
+
+**Colours**: In light mode the HTML now has a light gray page, dark brown text and deep ochre accents. Its dark mode, the EPUBs, PDFs and Markdown are unchanged.
 
 ## v2026.12.05.1 (5 December 2026)
 
